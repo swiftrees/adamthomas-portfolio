@@ -6,43 +6,44 @@ import Image from 'next/image';
 const ProjectsTemplate = () => {
   const projects = [
     {
+      title: 'MySimpleRSVP',
+      description: 'Full-stack RSVP and event management SaaS with payments',
+      tools: 'React, Next.js, TypeScript, Supabase, Stripe',
+      imageUrl: '/projects/my-simple-rsvp.webp',
+      url: 'https://mysimplersvp.com',
+      featured: true,
+    },
+    {
       title: 'AI Product Photo Generator',
-      description: 'Generate product photos with AI',
-      tools: 'Built using Next JS, Tailwind CSS, Replicate',
+      description: 'Generate high-quality product images using AI',
+      tools: 'Next.js, Tailwind CSS, Replicate',
       imageUrl: '/projects/product-photo-generator.jpg',
       url: 'https://www.aiproductphotos.app/',
     },
     {
       title: 'HEYi',
       id: 'heyi',
-      description: 'Create custom products using AI',
-      tools: 'Built using Next JS, Tailwind CSS, Medusa JS, OpenAI, Replicate',
+      description: 'AI-powered platform for creating custom products and designs',
+      tools: 'Next.js, Tailwind CSS, Node.js, PostgreSQL, Medusa.js, OpenAI',
       imageUrl: '/projects/HEYi.jpg',
     },
     {
       title: 'Canvart',
-      description:
-        'Transform your vision into gallery quality printable artwork',
-      tools: 'Built using Next JS, Tailwind CSS, Medusa JS, OpenAI, Replicate',
+      description: 'Generate and purchase gallery-quality printable artwork',
+      tools: 'Next.js 14, Medusa.js, OpenAI',
       imageUrl: '/projects/canvartai.jpg',
-    },    
+    },
+    {
+      title: 'The Product Poster',
+      description: 'Automated posting of WooCommerce products to Instagram',
+      tools: 'React, MUI, OpenAI, WooCommerce API, Instagram API',
+      imageUrl: '/projects/the-product-poster.jpg',
+    },
     {
       title: 'Tree of Gifts',
-      description: 'Online Home & Gift Store UK',
-      tools: 'Built using WordPress & WooCommerce',
+      description: 'E-commerce store for home and gift products (UK)',
+      tools: 'WordPress, WooCommerce',
       imageUrl: '/projects/tree-of-gifts-uk.jpg',
-    },
-    {
-      title: 'AI Background Removal Tool',
-      description: 'Remove the background from any image',
-      tools: 'Built using Next JS, Tailwind CSS, and Replicate',
-      imageUrl: '/projects/background-removal-tool.jpg',
-    },
-    {
-      title: 'AI Image Upscale Tool',
-      description: 'Upscale images to improve quality',
-      tools: 'Built using Next JS, Tailwind CSS, and Replicate',
-      imageUrl: '/projects/image-upscaler.jpg',
     },
     {
       title: 'AI Image Restoration Tool',
@@ -50,18 +51,16 @@ const ProjectsTemplate = () => {
       tools: 'Built using Next JS, Tailwind CSS, and Replicate',
       imageUrl: '/projects/image-restoration-tool.jpg',
     },
-    {
-      title: 'The Product Poster',
-      description: 'Post products from WooCommerce to Instagram',
-      tools: 'Built using React, MUI, OpenAI, WooCommerce & Instagram APIs',
-      imageUrl: '/projects/the-product-poster.jpg',
-    },
   ];
 
   const cardVariants = {
     hidden: { opacity: 0, y: 50 },
     visible: { opacity: 1, y: 0, transition: { duration: 0.5 } },
   };
+
+  const featuredProject = projects.find(p => p.featured);
+  const otherProjects = projects.filter(p => !p.featured);
+
   return (
     <div className="items-center">
       <h1 className="text-3xl lg:text-6xl font-bold mb-2 text-center">
@@ -70,6 +69,47 @@ const ProjectsTemplate = () => {
       <p className="text-xl lg:text-3xl text-gray-600 text-center dark:text-gray-400">
         A showcase of my latest work
       </p>
+
+      {featuredProject && (
+        <Link
+          href={featuredProject.id ? `/projects/${featuredProject.id}` : featuredProject.url || ''}
+          target={!featuredProject.id ? '_blank' : ''}
+          className="flex mt-8"
+        >
+          <motion.div
+            whileHover={{ scale: 1.02 }}
+            transition={{ type: 'spring', stiffness: 200, damping: 10 }}
+            className="bg-white shadow-xl p-6 lg:p-10 rounded-xl border-2 border-emerald-500 dark:bg-gray-700 flex flex-col lg:flex-row gap-6 w-full"
+          >
+            <div className="relative w-full lg:w-1/2 aspect-video">
+              <Image
+                src={featuredProject.imageUrl}
+                alt={`Project ${featuredProject.title}`}
+                fill
+                className="rounded-lg"
+              />
+            </div>
+
+            <div className="flex flex-col justify-center lg:w-1/2">
+              <h2 className="text-2xl font-bold mb-2 text-gray-900 dark:text-gray-100">
+                {featuredProject.title}
+              </h2>
+
+              <p className="text-gray-700 dark:text-gray-200 mb-3">
+                {featuredProject.description}
+              </p>
+
+              <p className="text-sm text-gray-600 dark:text-gray-300">
+                {featuredProject.tools}
+              </p>
+
+              <span className="mt-4 inline-block text-emerald-500 font-semibold">
+                Featured Project →
+              </span>
+            </div>
+          </motion.div>
+        </Link>
+      )}
 
       <AnimatePresence>
         <motion.div
@@ -85,43 +125,56 @@ const ProjectsTemplate = () => {
           }}
           className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 mt-8"
         >
-          {projects.map((project, index) => (
-            <Link
-              key={index}
-              href={project.id ? `/projects/${project.id}` : project.url || ''}
-              target={!project.id ? '_blank' : ''}
-              
-              className="flex"
-            >
+          {otherProjects.map((project, index) => {
+            const CardContent = (
               <motion.div
                 variants={cardVariants}
                 whileHover={{ scale: 1.025 }}
                 transition={{ type: 'spring', stiffness: 200, damping: 10 }}
-                className="bg-white shadow-lg p-4 lg:p-8 rounded-xl cursor-pointer border border-emerald-600 dark:bg-gray-700 flex-grow"
+                className={`bg-white shadow-lg p-4 lg:p-8 rounded-xl border border-emerald-600 dark:bg-gray-700 flex-grow ${project.id || project.url ? 'cursor-pointer hover:shadow-2xl' : 'cursor-default opacity-95'
+                  }`}
               >
                 <div className="relative w-full aspect-video mb-4">
                   <Image
                     src={project.imageUrl}
                     alt={`Project ${project.title}`}
                     fill
+                    className="rounded-lg"
                   />
                 </div>
                 <h2 className="text-lg font-bold mb-2 text-gray-900 dark:text-gray-100">
                   {project.title}
                 </h2>
-                <p className="text-gray-700 dark:text-gray-200 mb-1">
+                <p className="text-gray-700 dark:text-gray-200 mb-2">
                   {project.description}
                 </p>
-                <p className="text-sm text-gray-700 dark:text-gray-200 ">
+                <p className="text-sm text-gray-500 dark:text-gray-300">
                   {project.tools}
                 </p>
               </motion.div>
-            </Link>
-          ))}
+            );
+
+            return project.id || project.url ? (
+              <Link
+                key={index}
+                href={project.id ? `/projects/${project.id}` : project.url || ''}
+                target={project.url ? '_blank' : undefined}
+                className="flex"
+              >
+                {CardContent}
+              </Link>
+            ) : (
+              <div key={index} className="flex">
+                {CardContent}
+              </div>
+            );
+          }
+          )}
         </motion.div>
       </AnimatePresence>
     </div>
   );
 };
+
 
 export default ProjectsTemplate;

@@ -7,21 +7,22 @@ export default function WorkExperience() {
       name: 'Huntleigh Healthcare',
       logo: '/logos/images.jpeg',
       url: 'https://www.huntleigh-diagnostics.com/',
-      title: 'Software Engineer',
+      title: 'Senior Software Engineer',
       startDate: 'April 2024',
       endDate: 'Present',
       description: (
         <div className="flex flex-col gap-y-2">
           <p>
-            Development of Fetal Heart Rate Monitors with <span className="text-emerald-500">C#</span>,{' '}
-            <span className="text-emerald-500">WPF</span>, and <span className="text-emerald-500">SQL</span>.
+            Lead developer for a recent software release of a clinical monitoring system, delivering features end-to-end using <span className="text-emerald-500">C#</span>, <span className="text-emerald-500">WPF</span>, and <span className="text-emerald-500">SQL</span>.
           </p>
           <p>
-            Proposed and developed a web-based proof of concept for remote CTG viewing using <span className="text-emerald-500">.NET 8</span>,{' '} 
-            <span className="text-emerald-500">ASP .NET CORE</span>, <span className="text-emerald-500">SignalR</span>, and <span className="text-emerald-500">React</span>.
+            Designed and developed a web-based proof of concept for remote data viewing using <span className="text-emerald-500">.NET 8</span>, <span className="text-emerald-500">ASP.NET Core</span>, <span className="text-emerald-500">SignalR</span>, and <span className="text-emerald-500">React</span>.
           </p>
           <p>
-            Completed formal training in Software Development for Medical Devices (IEC 62034), and Risk Management (ISO 14971).
+            Work closely with stakeholders to define requirements and deliver reliable, well-tested solutions in a regulated environment.
+          </p>
+          <p>
+            Maintain system reliability by investigating and resolving complex production issues.
           </p>
         </div>
       ),
@@ -60,7 +61,7 @@ export default function WorkExperience() {
             <span className="text-emerald-500">React</span>.
           </p>
           <p>
-            Rewrote existing SMS dashboard and{' '}
+            Rewrote existing web SMS dashboard and{' '}
             <span className="text-emerald-500">C# API</span>, learning new
             technologies and modern{' '}
             <span className="text-emerald-500">DevExtreme</span> components.
@@ -69,59 +70,37 @@ export default function WorkExperience() {
       ),
     },
     {
-      name: 'HEYi',
+      name: 'MySimpleRSVP',
       logo: '/logos/heyi-logo.png',
-      url: 'https://www.heyi.app/',
+      url: 'https://mysimplersvp.com/',
       title: 'Founder | Full Stack Developer',
-      startDate: 'January 2023',
+      startDate: 'March 2026',
       endDate: 'Present',
       description: (
         <div className="flex flex-col gap-y-2">
           <p>
-            My first major solo project, HEYi combines creativity with
-            artificial intelligence to let users design their own custom
-            one-of-a-kind products including phone cases, tattoos and t-shirts.
+            Full-stack RSVP and event management platform designed to simplify guest responses and event organisation.
           </p>
+
           <p>
-            Developed using <span className="text-emerald-500">Next.js</span>,{' '}
-            <span className="text-emerald-500">Tailwind CSS</span>,{' '}
-            <span className="text-emerald-500">PostgreSQL</span> and{' '}
-            <span className="text-emerald-500">Node.js</span>, this full stack
-            project taught me a lot about web development and overcoming
-            complicated problems.
+            Built using <span className="text-emerald-500">React</span>,{' '}
+            <span className="text-emerald-500">Next.js</span>,{' '}
+            <span className="text-emerald-500">TypeScript</span>, and{' '}
+            <span className="text-emerald-500">Supabase</span>.
           </p>
-          <p>
-            Key features I have developed include the user marketplace, AI image
-            creation, draw and erase using{' '}
-            <span className="text-emerald-500">HTML5 Canvas</span>, live product
-            mockups, design repositioning, and AI image editing, allowing the
-            user to remove and replace parts of their design.
-          </p>
-          <p>
-            HEYi also includes a range of AI tools including background removal,
-            vintage photo restoration and image enhancement.{' '}
-          </p>
+
           <ul className="list-disc pl-4 space-y-2">
             <li>
-              Frontend hosted on{' '}
-              <span className="text-emerald-500">Netlify</span> and the backend
-              on <span className="text-emerald-500">Heroku</span>.
+              Designed and built end-to-end functionality including authentication, guest management, and RSVP workflows
             </li>
             <li>
-              Version control managed with{' '}
-              <span className="text-emerald-500">Git</span>.
+              Integrated payments using <span className="text-emerald-500">Stripe</span> for premium features
             </li>
             <li>
-              Images and files stored with{' '}
-              <span className="text-emerald-500">AWS S3</span>.
+              Used by 100+ events with real users and early paying customers
             </li>
             <li>
-              Payments handled by{' '}
-              <span className="text-emerald-500">Stripe</span>.
-            </li>
-            <li>
-              Store powered by{' '}
-              <span className="text-emerald-500">Medusa.js</span>.
+              Continuously iterating on features, UX, and performance based on real user feedback
             </li>
           </ul>
         </div>
@@ -133,32 +112,69 @@ export default function WorkExperience() {
       url: 'https://www.canvart.ai/',
       title: 'Co-Founder | Full Stack Developer',
       startDate: 'January 2024',
-      endDate: 'Present',
+      endDate: '',
       description: (
         <div className="flex flex-col gap-y-2">
           <p>
-            Building on the experience gained from HEYi, Canvart is my first
-            joint venture, designed to bring unique, gallery-quality pieces into
-            any space.
+            Platform for generating and purchasing gallery-quality printable artwork.
           </p>
+
           <p>
-            Following the creative direction of my partner&apos;s UI/UX designs,
-            Canvart is developed with an updated tech stack, utilising the
-            latest features of{' '}
-            <span className="text-emerald-500">Next.js 14</span>, and the newest
-            release of <span className="text-emerald-500">Medusa.js</span> for
-            the store&apos;s backend.{' '}
+            Built using <span className="text-emerald-500">Next.js 14</span> and{' '}
+            <span className="text-emerald-500">Medusa.js</span> with a modern
+            e-commerce architecture.
           </p>
-          <p>
-            Learning, and adapting to, these latest versions has been one of the
-            biggest challenges so far as well as implementing multilingual
-            support.{' '}
-          </p>
+
           <ul className="list-disc pl-4 space-y-2">
             <li>
-              Frontend hosted on{' '}
-              <span className="text-emerald-500">Vercel</span> and the backend
-              on <span className="text-emerald-500">Railway</span>.
+              Implemented dynamic product generation and customisation workflows
+            </li>
+            <li>
+              Added multilingual support for international users
+            </li>
+            <li>
+              Delivered a responsive frontend based on UI/UX design collaboration
+            </li>
+          </ul>
+        </div>
+      ),
+    },
+    {
+      name: 'HEYi',
+      logo: '/logos/heyi-logo.png',
+      url: 'https://www.heyi.app/',
+      title: 'Founder | Full Stack Developer',
+      startDate: 'January 2023',
+      endDate: '',
+      description: (
+        <div className="flex flex-col gap-y-2">
+          <p>
+            AI-powered platform for creating custom products including apparel and digital designs.
+          </p>
+
+          <p>
+            Built using <span className="text-emerald-500">Next.js</span>,{' '}
+            <span className="text-emerald-500">Node.js</span>, and{' '}
+            <span className="text-emerald-500">PostgreSQL</span> as a full-stack application.
+          </p>
+
+          <p>
+            Developed core features including AI image generation, editing tools, live product mockups, and a custom design workflow using{' '}
+            <span className="text-emerald-500">HTML5 Canvas</span>.
+          </p>
+
+          <ul className="list-disc pl-4 space-y-2">
+            <li>
+              Implemented marketplace functionality and end-to-end product creation flows
+            </li>
+            <li>
+              Integrated payments using <span className="text-emerald-500">Stripe</span>
+            </li>
+            <li>
+              Managed media storage with <span className="text-emerald-500">AWS S3</span>
+            </li>
+            <li>
+              Built with <span className="text-emerald-500">Medusa.js</span> for e-commerce functionality
             </li>
           </ul>
         </div>
@@ -192,7 +208,7 @@ export default function WorkExperience() {
                 <h3 className="text-xl font-bold">{data.name}</h3>
                 <p>{data.title}</p>
                 <small className="text-sm text-zinc-500 mt-2 tracking-widest uppercase">
-                  {data.startDate.toString()} - {data.endDate.toString()}
+                  {data.startDate.toString()} {data.endDate ? `- ${data.endDate.toString()}` : ''}
                 </small>
 
                 <div className="font-mono text-zinc-400 my-4 hidden lg:block">

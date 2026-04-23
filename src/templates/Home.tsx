@@ -63,7 +63,7 @@ const HomeTemplate = () => {
         animate="animate"
       >
         <AnimatedLogo />
-        <AnimatedTextCharacter text={'Full Stack Developer'} />
+        <AnimatedTextCharacter text={'Senior Software Engineer'} />
       </motion.div>
       <div className="max-w-6xl mt-12">
         <Intro />

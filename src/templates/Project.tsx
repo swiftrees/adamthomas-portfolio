@@ -71,7 +71,7 @@ const ProjectTemplate = ({ project }: { project: Project }) => {
         <a
           href={project.url}
           rel="noreferrer noopener"
-          className="inline-flex items-center bg-gray-200 text-black dark:bg-gray-800 dark:text-white hover:border-zinc-700 border border-transparent rounded-md px-4 py-2"
+          className="hidden inline-flex items-center bg-gray-200 text-black dark:bg-gray-800 dark:text-white hover:border-zinc-700 border border-transparent rounded-md px-4 py-2"
         >
           View
           <span className="ml-2">
@@ -81,16 +81,27 @@ const ProjectTemplate = ({ project }: { project: Project }) => {
       </div>
 
       {project.video && (
-        <iframe
-          title="Placeholder Video"
-          src={project.video}
-          className="w-full lg:w-2/3 aspect-video mx-auto"
-          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-          allowFullScreen
-        ></iframe>
+        <div className="w-full lg:w-2/3 mx-auto flex flex-col items-center gap-4">
+          <img
+            src={project.image}
+            alt="Project demo thumbnail"
+            className="w-full aspect-video object-cover rounded-lg shadow-md"
+          />
+
+          <a
+            href={project.video}
+            rel="noreferrer noopener"
+            className="inline-flex items-center bg-gray-200 text-black dark:bg-gray-800 dark:text-white hover:border-zinc-700 border border-transparent rounded-md px-4 py-2"
+          >
+            Watch demo
+            <span className="ml-2">
+              <ExternalLink />
+            </span>
+          </a>
+        </div>
       )}
       <div className="flex flex-col gap-y-12 mt-12 leading-7 text-zinc-800 dark:text-zinc-400 font-mono">
-        <div className="flex flex-col gap-y-4">            
+        <div className="flex flex-col gap-y-4">
           <p>{project.shortDescription}</p>
           <p>{project.description}</p>
         </div>

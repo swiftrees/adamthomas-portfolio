@@ -71,7 +71,7 @@ export default function WorkExperience() {
     },
     {
       name: 'MySimpleRSVP',
-      logo: '/logos/heyi-logo.png',
+      logo: '/logos/msr-logo.png',
       url: 'https://mysimplersvp.com/',
       title: 'Founder | Full Stack Developer',
       startDate: 'March 2026',
@@ -183,7 +183,7 @@ export default function WorkExperience() {
   ];
 
   return (
-    <section className="mt-16 flex-grow bg-white border border-emerald-600 dark:bg-gray-700 shadow-lg p-4 lg:p-8 pb-12 rounded-xl">
+    <section className="mt-16 flex-grow bg-white border border-emerald-600 dark:bg-gray-700 shadow-lg p-6 lg:p-8 pb-12 rounded-xl">
       <div className="mb-16">
         <h2 className="font-semibold text-4xl mb-4">Experience</h2>
       </div>
@@ -211,17 +211,17 @@ export default function WorkExperience() {
                   {data.startDate.toString()} {data.endDate ? `- ${data.endDate.toString()}` : ''}
                 </small>
 
-                <div className="font-mono text-zinc-400 my-4 hidden lg:block">
+                <div className="font-mono text-zinc-400 my-6 hidden lg:block">
                   {data.description}
                 </div>
               </div>
             </div>
 
-            <div className="font-mono text-zinc-400 my-4 block lg:hidden">
+            <div className="font-mono text-zinc-400 my-6 block lg:hidden">
               {data.description}
             </div>
             {index !== jobs.length - 1 && (
-              <div className="self-center h-[1px] w-full bg-emerald-600 opacity-50 block lg:hidden"></div>
+              <div className="self-center h-[1px] w-full bg-emerald-600 opacity-50 block lg:hidden mt-10"></div>
             )}
           </div>
         ))}

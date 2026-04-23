@@ -86,7 +86,7 @@ const ProjectsTemplate = () => {
                 src={featuredProject.imageUrl}
                 alt={`Project ${featuredProject.title}`}
                 fill
-                className="rounded-lg"
+                className="rounded-lg object-cover"
               />
             </div>
 
@@ -131,7 +131,7 @@ const ProjectsTemplate = () => {
                 variants={cardVariants}
                 whileHover={{ scale: 1.025 }}
                 transition={{ type: 'spring', stiffness: 200, damping: 10 }}
-                className={`bg-white shadow-lg p-4 lg:p-8 rounded-xl border border-emerald-600 dark:bg-gray-700 flex-grow ${project.id || project.url ? 'cursor-pointer hover:shadow-2xl' : 'cursor-default opacity-95'
+                className={`bg-white shadow-lg p-6 rounded-xl border border-emerald-600 dark:bg-gray-700 flex-grow ${project.id || project.url ? 'cursor-pointer hover:shadow-2xl' : 'cursor-default opacity-95'
                   }`}
               >
                 <div className="relative w-full aspect-video mb-4">

@@ -57,7 +57,7 @@ const HomeTemplate = () => {
   return (
     <div className="flex min-h-screen flex-col items-center p-4 lg:p-24">
       <motion.div
-        className="z-10 w-full items-center justify-between text-sm lg:flex flex-col"
+        className="z-10 w-full items-center justify-between text-sm lg:flex flex-col mt-6 md:mt-0"
         variants={responsiveAnimation}
         initial="initial"
         animate="animate"
@@ -65,7 +65,7 @@ const HomeTemplate = () => {
         <AnimatedLogo />
         <AnimatedTextCharacter text={'Senior Software Engineer'} />
       </motion.div>
-      <div className="max-w-6xl mt-12">
+      <div className="max-w-6xl mt-8 md:mt-12">
         <Intro />
         <div className="flex flex-col lg:flex-row justify-between gap-x-16">
           <div className="flex flex-col w-full lg:w-1/3">

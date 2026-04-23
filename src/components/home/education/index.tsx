@@ -15,7 +15,7 @@ export default function Education() {
   ];
 
   return (
-    <section className="mt-16 bg-white dark:bg-gray-700 border border-emerald-600 shadow-lg p-4 lg:p-8 pb-12 rounded-xl">
+    <section className="mt-16 bg-white dark:bg-gray-700 border border-emerald-600 shadow-lg p-6 lg:p-8 pb-12 rounded-xl">
       <div className="mb-16">
         <h2 className="font-semibold text-4xl mb-4">Education</h2>
       </div>

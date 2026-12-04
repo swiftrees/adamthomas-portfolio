@@ -14,6 +14,22 @@ const ProjectsTemplate = () => {
       featured: true,
     },
     {
+      title: 'House Spark Electrical',
+      description:
+        'Professional business website for a local electrical contractor',
+      tools: 'Wix, Web Design, SEO',
+      imageUrl: '/projects/house-spark-electrical.webp',
+      url: 'https://housesparkelectrical.com',
+    },
+    {
+      title: 'MySimpleGallery',
+      description:
+        'Event photo-sharing platform with guest uploads and QR codes',
+      tools: 'React, Next.js, TypeScript, Supabase, Stripe',
+      imageUrl: '/projects/my-simple-gallery.webp',
+      url: 'https://mysimplegallery.com',
+    },
+    {
       title: 'AI Product Photo Generator',
       description: 'Generate high-quality product images using AI',
       tools: 'Next.js, Tailwind CSS, Replicate',
@@ -23,7 +39,8 @@ const ProjectsTemplate = () => {
     {
       title: 'HEYi',
       id: 'heyi',
-      description: 'AI-powered platform for creating custom products and designs',
+      description:
+        'AI-powered platform for creating custom products and designs',
       tools: 'Next.js, Tailwind CSS, Node.js, PostgreSQL, Medusa.js, OpenAI',
       imageUrl: '/projects/HEYi.jpg',
     },
@@ -48,8 +65,16 @@ const ProjectsTemplate = () => {
     {
       title: 'AI Image Restoration Tool',
       description: 'Restore old images and add colour',
-      tools: 'Built using Next JS, Tailwind CSS, and Replicate',
+      tools: 'Next.js, Tailwind CSS, Replicate',
       imageUrl: '/projects/image-restoration-tool.jpg',
+    },
+    {
+      title: 'Your Project',
+      description:
+        "Have a project in mind? Let's work together to bring your ideas to life.",
+      tools: 'Web Design, Web Development, Bespoke Software',
+      imageUrl: '/projects/your-project.webp',
+      url: '/contact',
     },
   ];
 
@@ -58,8 +83,8 @@ const ProjectsTemplate = () => {
     visible: { opacity: 1, y: 0, transition: { duration: 0.5 } },
   };
 
-  const featuredProject = projects.find(p => p.featured);
-  const otherProjects = projects.filter(p => !p.featured);
+  const featuredProject = projects.find((p) => p.featured);
+  const otherProjects = projects.filter((p) => !p.featured);
 
   return (
     <div className="items-center">
@@ -72,7 +97,11 @@ const ProjectsTemplate = () => {
 
       {featuredProject && (
         <Link
-          href={featuredProject.id ? `/projects/${featuredProject.id}` : featuredProject.url || ''}
+          href={
+            featuredProject.id
+              ? `/projects/${featuredProject.id}`
+              : featuredProject.url || ''
+          }
           target={!featuredProject.id ? '_blank' : ''}
           className="flex mt-8"
         >
@@ -131,8 +160,11 @@ const ProjectsTemplate = () => {
                 variants={cardVariants}
                 whileHover={{ scale: 1.025 }}
                 transition={{ type: 'spring', stiffness: 200, damping: 10 }}
-                className={`bg-white shadow-lg p-6 rounded-xl border border-emerald-600 dark:bg-gray-700 flex-grow ${project.id || project.url ? 'cursor-pointer hover:shadow-2xl' : 'cursor-default opacity-95'
-                  }`}
+                className={`bg-white shadow-lg p-6 rounded-xl border border-emerald-600 dark:bg-gray-700 flex-grow ${
+                  project.id || project.url
+                    ? 'cursor-pointer hover:shadow-2xl'
+                    : 'cursor-default opacity-95'
+                }`}
               >
                 <div className="relative w-full aspect-video mb-4">
                   <Image
@@ -157,8 +189,10 @@ const ProjectsTemplate = () => {
             return project.id || project.url ? (
               <Link
                 key={index}
-                href={project.id ? `/projects/${project.id}` : project.url || ''}
-                target={project.url ? '_blank' : undefined}
+                href={
+                  project.id ? `/projects/${project.id}` : project.url || ''
+                }
+                target={project.url && project.url !== '/contact' ? '_blank' : undefined}
                 className="flex"
               >
                 {CardContent}
@@ -168,13 +202,11 @@ const ProjectsTemplate = () => {
                 {CardContent}
               </div>
             );
-          }
-          )}
+          })}
         </motion.div>
       </AnimatePresence>
     </div>
   );
 };
-
 
 export default ProjectsTemplate;
